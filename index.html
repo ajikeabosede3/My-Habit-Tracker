@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>App Crush</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6200ea">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Views Container -->
+    <main id="app-container">
+
+        <!-- Daily View (Home) -->
+        <section id="view-daily" class="view active-view">
+            <header>
+                <h1>Today</h1>
+                <button id="btn-install" class="icon-btn" style="display: none;" aria-label="Install App">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </button>
+                <p id="date-display">Connect to reality</p>
+            </header>
+            <div id="daily-habits-list" class="habit-list">
+                <!-- Habits injected here -->
+                <div class="empty-state">
+                    <p>No habits for today. swipe to add!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits List View (Manage) -->
+        <section id="view-habits" class="view">
+            <header>
+                <h1>My Habits</h1>
+                <button id="btn-add-habit-view" class="icon-btn">+</button>
+            </header>
+            <div id="all-habits-list" class="habit-list">
+                <!-- All habits list -->
+            </div>
+        </section>
+
+        <!-- Progress View -->
+        <section id="view-progress" class="view">
+            <header>
+                <h1>Progress</h1>
+            </header>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Current Streak</h3>
+                    <span id="streak-count">0 Days</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Completion Rate</h3>
+                    <span id="completion-rate">0%</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-target="view-daily">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Today</span>
+        </button>
+        <button class="nav-item" data-target="view-habits">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Habits</span>
+        </button>
+        <button class="nav-item" data-target="view-progress">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Stats</span>
+        </button>
+    </nav>
+
+    <!-- Floating Action Button (FAB) for quick add -->
+    <button id="fab-add" class="fab">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+    </button>
+
+    <!-- Add Habit Modal -->
+    <div id="modal-add-habit" class="modal hidden">
+        <div class="modal-content">
+            <h2>New Habit</h2>
+            <form id="form-add-habit">
+                <input type="text" id="habit-name" placeholder="Habit Name (e.g., Read Book)" required>
+                <div class="frequency-selector">
+                    <span>Days:</span>
+                    <div class="days-checkboxes">
+                        <label><input type="checkbox" name="day" value="Mon" checked> M</label>
+                        <label><input type="checkbox" name="day" value="Tue" checked> T</label>
+                        <label><input type="checkbox" name="day" value="Wed" checked> W</label>
+                        <label><input type="checkbox" name="day" value="Thu" checked> T</label>
+                        <label><input type="checkbox" name="day" value="Fri" checked> F</label>
+                        <label><input type="checkbox" name="day" value="Sat" checked> S</label>
+                        <label><input type="checkbox" name="day" value="Sun" checked> S</label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-add">Cancel</button>
+                    <button type="submit" id="btn-save-habit" class="primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
